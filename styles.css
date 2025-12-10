@@ -1,0 +1,365 @@
+:root {
+    --bg: #0f1724;
+    --card: #0b1220;
+    --muted: #94a3b8;
+    --accent: #221e61;
+    --accent-2: #2895a8;
+    --glass: rgba(255, 255, 255, 0.03);
+    --radius: 12px;
+    --max-w: 1100px;
+    --container-pad: 1.25rem;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%;
+  
+}
+
+body {
+    margin: 0;
+    font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #071027 0%, #071228 60%);
+    color: #e6eef8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* layout container */
+.container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: var(--container-pad);
+}
+
+
+.foto_hv {
+    position: relative;
+    width: 20vh;
+    height: 28vh;
+    border-radius: 8px;
+    margin: auto;
+    margin-top: 3vh;
+     display: block;
+}
+
+/* NAV / HERO */
+.hero {
+    padding: 36px 0 16px;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand {
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+.nav-links a {
+    color: var(--muted);
+    margin-left: 14px;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+    color: #fff
+}
+
+/* Intro section grid */
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 28px;
+    align-items: center;
+    margin-top: 28px;
+}
+
+.intro-text h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.85rem;
+    line-height: 1.05;
+}
+
+.accent {
+    color: var(--accent)
+}
+
+.lead {
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: 1rem;
+    margin: 2vh 0vh;
+}
+
+/* card */
+.card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* CTA */
+.btn {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    margin-right: 8px;
+    font-weight: 600;
+}
+
+.btn.outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* main layout */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-bottom: 60px;
+}
+
+/* sections */
+.card-section {
+    background: transparent;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #dfe9ff
+}
+
+/* skills */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+
+}
+.skill {
+    padding: 10px;
+    background: var(--glass);
+    border-radius: 8px;
+    text-align: center;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 1vh 0;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Borde animado */
+.skill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+        var(--accent),
+        var(--accent-2),
+        var(--accent)
+    );
+
+    /* Corrección de máscara */
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0.9;
+}
+
+
+
+/* projects */
+.project {
+    margin-bottom: 14px;
+    padding: 12px;
+    background: linear-gradient(90deg, transparent, rgba(19, 25, 44, 0.815));
+    ;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.02)
+}
+
+.project h3 {
+    margin: 0 0 6px 0
+}
+
+
+.sobre_mi{
+    height: 25vh;
+    width: 100%;
+    overflow-y: scroll;
+    line-height: 3vh;
+    color: var(--accent-2);
+}
+
+.meta {
+    color: var(--accent-2);
+    font-size: 0.9rem;
+    line-height: 3vh;
+    font-weight: bold;
+}
+
+/* timeline */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+.timeline-item {
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.01);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.02)
+}
+
+.construlla_exp{
+    color: var(--accent-2);
+    text-decoration-line: none;
+    display: block;
+  margin-bottom: 8vh;
+}
+
+.icono_contruya{
+    width: 15vh;
+    height: 10vh;
+    position: relative;
+}
+
+.icono_biggers{
+       width: 15vh;
+    height: 10vh;
+    position: relative;
+}
+
+
+.biggers_exp{
+    color: var(--accent-2);
+    text-decoration-line: none;
+    display: block; 
+ margin-bottom: 8vh;
+}
+
+
+.date {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 6px
+}
+
+/* contact form */
+.contact-form {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 560px
+}
+
+.contact-form input,
+.contact-form textarea {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 10px;
+    border-radius: 8px;
+    color: inherit;
+}
+
+.small {
+    font-size: 0.8rem;
+    color: var(--muted)
+}
+
+/* footer */
+.footer {
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+    text-align: center;
+    color: var(--muted)
+}
+
+.projects-cta {
+    margin-top: 12px
+}
+
+/* responsive */
+@media (max-width:880px) {
+    .intro {
+        grid-template-columns: 1fr;
+        padding-bottom: 8px
+    }
+
+    .intro-card {
+        order: 2
+    }
+
+    .nav-links {
+        display: none
+    }
+}
+
+@media (max-width:520px) {
+    .skill {
+        font-size: 0.9rem;
+        padding: 8px
+    }
+
+    h1 {
+        font-size: 1.4rem
+    }
+}
+
+/* Reveal animation states */
+.reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: all 650ms cubic-bezier(.2, .9, .2, 1)
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none
+}
+
+/* typing placeholder (styled) */
+.typing {
+    font-weight: 600;
+    color: var(--accent-2);
+    font-size: 1.05rem;
+    margin-top: 6px;
+    margin: 2vh 0vh;
+    position: relative;
+    height: 5vh;
+
+}
